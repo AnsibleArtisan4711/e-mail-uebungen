@@ -1,0 +1,10 @@
+Zeit;Absender;Empfaenger;Betreff;Status;Detail
+2026-11-19 08:01;kunde@fremd.example.net;anna@example.com;Anfrage;Delivered;250 2.6.0 queued
+2026-11-19 08:05;kunde@fremd.example.net;vertrieb@example.com;Angebot;Delivered;250 2.6.0 queued
+2026-11-19 09:12;kunde@fremd.example.net;unbekannt@example.com;Hallo;Failed;550 5.1.1 RESOLVER.ADR.RecipientNotFound
+2026-11-19 09:40;anna@example.com;partner@partner-b.example.net;Rechnung;Pending;451 4.4.0 Primary target IP address responded with: connection refused
+2026-11-19 10:02;spam@boese.example.net;anna@example.com;Gewinn;FilteredAsSpam;Spam-Policy: hohe Wahrscheinlichkeit
+2026-11-19 10:15;mail@dienst.example.net;bernd@example.com;Update;Quarantined;Schadsoftware erkannt
+2026-11-19 11:20;anna@example.com;kunde@fremd.example.net;AW: Anfrage;Delivered;250 2.6.0 queued
+2026-11-19 12:30;chef@partner-a.example.net;bernd@example.com;Info;Failed;550 5.7.1 Message rejected: sender not authorized
+2026-11-19 13:00;anna@example.com;partner@partner-b.example.net;Rechnung;Failed;554 4.4.7 Message expired

@@ -1,0 +1,17 @@
+Ausgangslage:
+  legitime Mails mit DMARC-fail: 3250 von 9370 (34.7 %)   Fälschungen mit fail: 400
+    - zu beheben: Newsletter-Dienst                           3100 Mails/Monat
+    - zu beheben: Weiterleitungen/Mailinglisten                150 Mails/Monat
+
+Wirkung der Richtlinie auf legitime Mails (fail-Menge x pct):
+  Richtlinie                         legitime verloren  Fälschungen abgewehrt
+  p=none (nur Berichte)              0                  0
+  p=quarantine pct=10                325                40
+  p=quarantine pct=50                1625               200
+  p=quarantine pct=100               3250               400
+  p=reject pct=100                   3250               400
+
+Nach der Behebung (angenommen: Newsletter-Dienst signiert mit d=Domain, Scanner über eigenen Server):
+  legitime Mails mit DMARC-fail: 150 von 9370 (1.6 %)   Fälschungen mit fail: 400
+    - zu beheben: Weiterleitungen/Mailinglisten                150 Mails/Monat
+  übrig: Weiterleitungen/Mailinglisten (ändern Nachricht oder Absender; mit ARC oder Ausnahmen behandeln, Modul 10)

@@ -1,0 +1,10 @@
+Gefundene Stationen (i=): [1, 2]
+  i=1  Satz vollständig  cv=none (erwartet none)  Siegel von d=liste.example.net
+  i=2  Satz vollständig  cv=pass (erwartet pass)  Siegel von d=weiterleitung.example.net
+Nummerierung lückenlos ab 1: ja
+Aufbau der Kette insgesamt: in Ordnung (Signaturen nicht geprüft)
+
+BIMI-Eintrag (default._bimi.example.com):
+  v=BIMI1; l=https://example.com/logo.svg; a=                    a= (Zertifikat) leer – ohne Zertifikat zeigen viele Empfänger kein Logo (Fachwissen)
+  v=BIMI1; l=http://example.com/logo.svg;                        l= muss eine https-Adresse sein; a= (Zertifikat) leer – ohne Zertifikat zeigen viele Empfänger kein Logo (Fachwissen)
+  v=BIMI2; l=https://example.com/logo.svg;                       v muss BIMI1 sein; a= (Zertifikat) leer – ohne Zertifikat zeigen viele Empfänger kein Logo (Fachwissen)

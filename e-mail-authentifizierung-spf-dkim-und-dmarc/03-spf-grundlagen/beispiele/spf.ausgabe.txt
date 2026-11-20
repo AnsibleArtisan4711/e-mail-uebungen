@@ -1,0 +1,18 @@
+
+## 1. SPF-Einträge im Test-DNS
+example.com: "v=spf1 ip4:192.0.2.0/28 mx -all" 
+soft.example.com: "v=spf1 ip4:192.0.2.1 ~all" 
+neutral.example.com: "v=spf1 ip4:192.0.2.1 ?all" 
+doppelt.example.com: "v=spf1 -all" "v=spf1 ip4:192.0.2.1 -all" 
+tippfehler.example.com: "v=spf1 ip4:192.0.2.999 -all" 
+
+## 2. Prüfergebnisse (spf_pruefen.py)
+IP             MAIL FROM                      Ergebnis   Fall
+192.0.2.5      anna@example.com               pass       ip4-Bereich der Domain
+127.0.0.1      anna@example.com               pass       über den MX (mail.example.com = 127.0.0.1)
+198.51.100.7   anna@example.com               fail       fremde Adresse, Domain mit -all
+198.51.100.7   anna@soft.example.com          softfail   fremde Adresse, Domain mit ~all
+198.51.100.7   anna@neutral.example.com       neutral    fremde Adresse, Domain mit ?all
+198.51.100.7   anna@kein-mx.example.com       none       Domain ohne SPF-Eintrag
+192.0.2.1      anna@doppelt.example.com       permerror  zwei SPF-Einträge
+192.0.2.1      anna@tippfehler.example.com    permerror  ungültige Adresse im Eintrag

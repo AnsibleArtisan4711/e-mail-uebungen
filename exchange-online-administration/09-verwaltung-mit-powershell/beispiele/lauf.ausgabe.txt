@@ -1,0 +1,14 @@
+Datei: beispiel_gut.ps1
+  -> 0 Hinweis(e)
+
+Datei: beispiel_riskant.ps1
+  Zeile 3   Kennwort im Klartext im Skript
+  Zeile 4   alle Postfächer ohne Filter
+  Zeile 4   ändernder Befehl ohne -WhatIf/-Confirm
+  Zeile 5   ändernder Befehl ohne -WhatIf/-Confirm
+  Zeile 6   ändernder Befehl ohne -WhatIf/-Confirm
+  Zeile 6   Regel leitet Nachrichten um: Wirkung und Zielsystem prüfen
+  Zeile 7   Befehlsname unbekannt/nicht genehmigtes Verb: Do-Something
+  Zeile -   Verbindung wird nicht getrennt (Disconnect-ExchangeOnline)
+  -> 8 Hinweis(e)
+

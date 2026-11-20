@@ -1,0 +1,12 @@
+Return-Path: <anna@example.com>
+ARC-Seal: i=2; a=rsa-sha256; t=1795100002; cv=pass; d=weiterleitung.example.net; s=arc1; b=AAAAbbbbCCCCdddd
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=weiterleitung.example.net; s=arc1; h=from:to:subject; bh=EEEEffff; b=GGGGhhhh
+ARC-Authentication-Results: i=2; weiterleitung.example.net; spf=fail smtp.mailfrom=anna@example.com; dkim=fail header.d=example.com; arc=pass
+ARC-Seal: i=1; a=rsa-sha256; t=1795100001; cv=none; d=liste.example.net; s=arc1; b=IIIIjjjjKKKKllll
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=liste.example.net; s=arc1; h=from:to:subject; bh=MMMMnnnn; b=OOOOpppp
+ARC-Authentication-Results: i=1; liste.example.net; spf=pass smtp.mailfrom=anna@example.com; dkim=pass header.d=example.com; dmarc=pass
+From: Anna <anna@example.com>
+To: Liste <liste@example.net>
+Subject: Beispiel mit zwei Stationen
+
+Erfundene Testnachricht, die Werte b= und bh= sind keine echten Signaturen.

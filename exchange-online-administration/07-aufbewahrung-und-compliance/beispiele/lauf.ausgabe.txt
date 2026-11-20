@@ -1,0 +1,7 @@
+Stichtag 2026-11-20; Archiv ab 90 Tagen, Löschen ab 365 Tagen
+Nachricht              Datum       Alter  Hold     Wirkung
+Rechnung 2026-11       2026-11-02  18     nein     bleibt im Postfach
+Angebot Frühjahr       2026-04-01  233    nein     ins Archiv verschieben
+Vertrag 2025           2025-09-15  431    nein     löschen
+Vertrag 2025 (Hold)    2025-09-15  431    ja       bleibt (Hold verhindert Löschen)
+Newsletter alt         2025-01-10  679    nein     löschen

@@ -1,0 +1,14 @@
+vertrieb@example.com: 3 Nennungen, 3 verschiedene Empfänger
+    anna@example.com
+    bernd@example.com
+    carla@example.com
+alle@example.com: 7 Nennungen, 6 verschiedene Empfänger
+    anna@example.com
+    bernd@example.com
+    carla@example.com
+    dora@example.com
+    erik@example.com
+    gast@example.net
+    Hinweis: Schleife: alle@example.com -> technik@example.com -> alle-extern@example.com -> technik@example.com
+
+Empfängerlimit je Nachricht (einstellbar, höchstens 1000): ein Verteiler mit 1200 Mitgliedern würde ohne Aufteilung abgewiesen.

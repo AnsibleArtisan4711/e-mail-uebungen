@@ -1,0 +1,11 @@
+Eingehend:
+  von 203.0.113.9    x@fremd.example.net         an anna@example.com         TLS=True  -> angenommen (öffentlicher Eingang, MX) -> Schutzprüfung -> Postfach
+  von 203.0.113.9    x@fremd.example.net         an unbekannt@example.com    TLS=True  -> abgelehnt: Empfänger unbekannt (5.1.1 Empfänger nicht gefunden)
+  von 198.51.100.5   x@fremd.example.net         an anna@example.net         TLS=True  -> abgelehnt: Domain nicht akzeptiert (kein Relay)
+  von 192.0.2.5      chef@partner-a.example.net  an bernd@example.com        TLS=False -> abgelehnt: Connector „Partner A“ verlangt TLS
+  von 192.0.2.5      chef@partner-a.example.net  an bernd@example.com        TLS=True  -> angenommen über Connector „Partner A“ -> Schutzprüfung -> Postfach
+  von 192.0.2.5      x@fremd.example.net         an bernd@example.com        TLS=True  -> abgelehnt: Absenderdomain passt nicht zu Connector „Partner A“
+  von 203.0.113.9    x@fremd.example.net         an lager@example.org        TLS=True  -> angenommen -> Schutzprüfung -> weiter an lokalen Server
+Ausgehend:
+  an kunde@partner-b.example.net  -> über Ausgangsconnector „Zu Partner B“ an relay.partner-b.example.net (TLS erforderlich)
+  an kunde@andere.example.net     -> Standard: direkt per MX-Abfrage des Zielservers

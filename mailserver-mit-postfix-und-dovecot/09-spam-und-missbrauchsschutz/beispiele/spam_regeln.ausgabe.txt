@@ -1,0 +1,33 @@
+
+## 1. Ohne Schutzregeln wird jeder Absender angenommen (Ausgangslage)
+250 2.1.0 Ok
+250 2.1.5 Ok
+
+## 2. Regeln einschalten: HELO verlangen, vollständige Namen, header_checks
+
+## 3. HELO ohne vollständigen Namen
+250 2.1.0 Ok
+504 5.5.2 <x>: Helo command rejected: need fully-qualified hostname
+
+## 4. Absender ohne Domain
+250 2.1.0 Ok
+504 5.5.2 <irgendwer>: Sender address rejected: need fully-qualified address
+
+## 5. Betreff passt auf header_checks
+550 5.7.1 Nachricht passt auf Spam-Muster
+
+## 6. Normale Nachricht geht durch
+250 2.0.0 Ok: queued as F37691AA872
+
+## 7. Rate-Limit: höchstens 3 Nachrichten pro Minute von einem Client (smtpd_client_message_rate_limit = 3)
+Nachricht 1: 250 2.0.0 Ok: queued as A04071AA821
+Nachricht 2: 250 2.0.0 Ok: queued as A350B1AA831
+Nachricht 3: 250 2.0.0 Ok: queued as A80421AA841
+Nachricht 4: 450 4.7.1 Error: too much mail from 127.0.0.1
+Nachricht 5: 450 4.7.1 Error: too much mail from 127.0.0.1
+
+## 8. Protokoll der Ablehnungen
+mail postfix/smtpd[2723]: NOQUEUE: reject: RCPT from localhost[127.0.0.1]: 504 5.5.2 <x>: Helo command rejected: need fully-qualified hostname; from=<anna@example.net> to=<t39alice@example.com> 
+mail postfix/smtpd[2723]: NOQUEUE: reject: RCPT from localhost[127.0.0.1]: 504 5.5.2 <irgendwer>: Sender address rejected: need fully-qualified address; from=<irgendwer> to=<t39alice@example.com> 
+mail postfix/cleanup[2745]: <ID>: reject: header Subject: Sie haben GEWINN erzielt from localhost[127.0.0.1]; from=<anna@example.net> to=<t39alice@example.com> 
+mail postfix/smtpd[2857]: warning: Message delivery request rate limit exceeded: 4 from localhost[127.0.0.1] for service 127.0.0.1:2525

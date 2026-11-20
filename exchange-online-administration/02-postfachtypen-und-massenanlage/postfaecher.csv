@@ -1,0 +1,10 @@
+smtp;name;typ;lizenz
+anna.beispiel@example.com;Anna Beispiel;user;Plan2
+bernd.test@example.com;Bernd Test;user;
+vertrieb@example.com;Vertrieb;shared;
+raum.blau@example.com;Raum Blau;room;
+anna.beispiel@example.com;Anna Zweit;user;Plan2
+carla@fremd.example.org;Carla Fremd;user;Plan1
+geraet-01@example.net;Beamer;equipment;Plan1
+dora test@example.com;Dora Test;user;Plan1
+erik@example.com;Erik;gruppe;Plan1

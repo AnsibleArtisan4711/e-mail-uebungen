@@ -1,0 +1,8 @@
+Fall                                 Ergebnis               Begründung
+normale Mail                         Zustellen              Punkte 0 (keine Auffälligkeit)
+SPF/DKIM fehlen                      Zustellen              Punkte 3 (SPF nicht bestanden, DKIM nicht bestanden)
+Massenmail mit Link                  Junk-Ordner            Punkte 5 (Massenmail, verdächtiger Link)
+DMARC fail + SPF fail                Quarantäne             Punkte 8 (SPF nicht bestanden, DKIM nicht bestanden, DMARC fail, Massenmail)
+Sperrliste                           Quarantäne/Ablehnung   Absender auf der Sperrliste
+Erlaubnisliste, aber Schadsoftware   Quarantäne             Schadsoftware (Erlaubnisliste wirkt nicht)
+Erlaubnisliste, auffällig            Zustellen              Absender auf der Erlaubnisliste (Modell: überspringt Punktbewertung)

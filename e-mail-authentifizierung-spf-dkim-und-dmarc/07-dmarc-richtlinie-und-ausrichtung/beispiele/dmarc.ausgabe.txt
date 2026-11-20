@@ -1,0 +1,17 @@
+
+## 1. DMARC-Einträge im Test-DNS
+_dmarc.example.com: "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc-berichte@example.com; adkim=r; aspf=r" 
+_dmarc.strikt.example.com: "v=DMARC1; p=reject; adkim=s; aspf=s" 
+_dmarc.info.example.com: 
+
+## 2. Auswertung (dmarc_pruefen.py)
+From-Domain         DMARC   Richtlinie   bei fail    Fall / Begründung
+example.com         pass    quarantine   -           SPF besteht, gleiche Domain (SPF ausgerichtet, DKIM none)
+example.com         pass    quarantine   -           SPF besteht, Subdomain (relaxed) (SPF ausgerichtet, DKIM none)
+example.com         fail    quarantine   in Quarantäne/Spam SPF besteht, aber andere Domain (SPF nicht ausgerichtet, DKIM none)
+example.com         pass    quarantine   -           DKIM ausgerichtet, SPF scheitert (SPF fail, DKIM ausgerichtet)
+example.com         fail    quarantine   in Quarantäne/Spam Dienstleister, beides andere Domain (SPF nicht ausgerichtet, DKIM nicht ausgerichtet)
+info.example.com    fail    reject       abweisen    Subdomain ohne eigenen Eintrag (SPF fail, DKIM fail)
+strikt.example.com  fail    reject       abweisen    strikt: Subdomain im Absender (SPF nicht ausgerichtet, DKIM none)
+strikt.example.com  pass    reject       -           strikt: gleiche Domain (SPF ausgerichtet, DKIM none)
+example.org         none    -            -           Domain ohne DMARC-Eintrag (kein DMARC-Eintrag)

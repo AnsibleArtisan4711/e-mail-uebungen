@@ -1,0 +1,16 @@
+
+## 1. Einträge anlegen: kurz.example.com (3 Abfragen), kette1 bis kette11 (verschachtelt), flach.example.com (direkte IP-Angaben)
+"v=spf1 ip4:203.0.113.1 include:kette2.example.com ~all"
+
+## 2. Abfragen zählen und mit pyspf vergleichen
+Domain                   Zähler     Grenze       pyspf-Ergebnis (IP 192.0.2.1)
+kurz.example.com         3          ok           pass
+kette1.example.com       11         zu viele     permerror – SPF Permanent Error: Too many DNS lookups
+flach.example.com        1          ok           pass
+
+## 3. Wo die Grenze überschritten wird: Ergebnis je Kettenlänge (IP 192.0.2.1 steht erst im letzten Glied)
+Start bei kette12 ( 0 include-Schritte): pass
+Start bei kette6  ( 6 include-Schritte): pass
+Start bei kette3  ( 9 include-Schritte): pass
+Start bei kette2  (10 include-Schritte): pass
+Start bei kette1  (11 include-Schritte): permerror

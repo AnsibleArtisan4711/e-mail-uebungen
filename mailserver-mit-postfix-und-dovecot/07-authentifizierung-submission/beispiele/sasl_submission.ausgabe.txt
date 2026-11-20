@@ -1,0 +1,21 @@
+
+## 1. Ohne TLS und ohne Anmeldung (Port 5587 verlangt beides)
+<** 530 5.7.0 Must issue a STARTTLS command first
+
+## 2. Mit TLS, aber ohne Anmeldung
+<~* 554 5.7.1 <t39bob@example.com>: Recipient address rejected: Access denied
+
+## 3. Mit TLS und falschem Passwort
+<~* 535 5.7.8 Error: authentication failed: (reason unavailable)
+
+## 4. Mit TLS und richtigem Passwort
+<~  235 2.7.0 Authentication successful
+<~  250 2.0.0 Ok: queued as 4AE3D1AA151
+
+## 5. Relay nach außen nur mit Anmeldung
+<~  250 2.0.0 Ok: queued as 604571AA151
+
+## 6. Im Protokoll steht der angemeldete Benutzer (sasl_username)
+mail postfix/smtpd[1824]: warning: localhost[127.0.0.1]: SASL PLAIN authentication failed: (reason unavailable), sasl_username=t39alice
+mail postfix/smtpd[1824]: <ID>: client=localhost[127.0.0.1], sasl_method=PLAIN, sasl_username=t39alice
+mail postfix/smtpd[1824]: <ID>: client=localhost[127.0.0.1], sasl_method=PLAIN, sasl_username=t39alice

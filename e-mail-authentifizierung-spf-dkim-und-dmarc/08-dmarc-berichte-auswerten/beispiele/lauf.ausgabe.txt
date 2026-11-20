@@ -1,0 +1,14 @@
+Bericht von mailanbieter.example, Nr. 2026-11-19-0001
+Zeitraum: 2026-11-19 00:00 UTC bis 2026-11-19 23:59 UTC
+Veröffentlichte Richtlinie für example.com: p=none sp=none pct=100 adkim=r aspf=r
+
+Quelle (IP)     Zuordnung                       Anz.  SPF   DKIM  DMARC     Auth-Domains (SPF / DKIM)
+192.0.2.10      eigener Mailserver               120  pass  pass  pass      example.com / example.com
+198.51.100.20   Newsletter-Dienst (beauftragt)    35  fail  fail  fail      versand.example.net / newsletter.example.net
+203.0.113.77    unbekannt                         12  fail  fail  fail      zufall.example.org / -
+192.0.2.10      eigener Mailserver                 6  pass  fail  pass      example.com / example.com
+
+Mails gesamt: 173, DMARC pass: 126 (72.8 %), fail: 47
+Handlungsbedarf bei fail:
+  198.51.100.20 (Newsletter-Dienst (beauftragt), 35 Mails): beauftragter Dienst: DKIM mit eigener Domain (d=example.com) einrichten lassen
+  203.0.113.77 (unbekannt, 12 Mails): nicht erkannt: vermutlich Fälschung; mit Richtlinie quarantine/reject abwehren

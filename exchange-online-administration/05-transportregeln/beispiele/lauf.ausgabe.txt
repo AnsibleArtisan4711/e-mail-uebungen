@@ -1,0 +1,14 @@
+Nachricht 1: "Rechnung 2026-11" (aus, 1 MB, Anhänge: rechnung.pdf)
+   Regel 2 „Haftungsausschluss extern“ -> anhaengen: Disclaimer
+   Regel 4 „Kopie an Archiv bei Rechnung“ -> bcc: archiv@example.com
+Nachricht 2: "Vertraulich: Angebot" (aus, 2 MB, Anhänge: -)
+   Regel 2 „Haftungsausschluss extern“ -> anhaengen: Disclaimer
+   Regel 3 „Vertrauliche Betreffs markieren“ -> betreff: [EXTERN-VERTRAULICH]
+Nachricht 3: "Tool" (ein, 3 MB, Anhänge: setup.exe)
+   Regel 1 „Ausführbare Anhänge blockieren“ -> ablehnen: 5.7.1 Anhangtyp nicht erlaubt (weitere Regeln übersprungen)
+Nachricht 4: "Videoentwurf" (intern, 25 MB, Anhänge: video.mp4)
+   Regel 0 „Große Anhänge intern erlauben“ -> weiter: keine Änderung (weitere Regeln übersprungen)
+Nachricht 5: "Rechnung vertraulich" (aus, 1 MB, Anhänge: r.pdf)
+   Regel 2 „Haftungsausschluss extern“ -> anhaengen: Disclaimer
+   Regel 3 „Vertrauliche Betreffs markieren“ -> betreff: [EXTERN-VERTRAULICH]
+   Regel 4 „Kopie an Archiv bei Rechnung“ -> bcc: archiv@example.com

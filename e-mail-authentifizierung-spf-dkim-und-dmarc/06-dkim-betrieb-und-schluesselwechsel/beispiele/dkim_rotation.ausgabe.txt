@@ -1,0 +1,19 @@
+
+## 1. Zwei Selektoren erzeugen: sel2026a (aktuell) und sel2026b (nächster)
+
+## 2. Signaturen der alten Nachricht lesen (dkim_tags.py)
+Signatur d=example.com s=sel2026a a=rsa-sha256 c=relaxed/simple
+  signierte Kopfzeilen: from, to, subject, date, message-id, from
+  [ok] From ist signiert (Pflicht)
+  [ok] Algorithmus rsa-sha256 (nicht sha1)
+  [ok] d= passt zur From-Domain (Ausrichtung für DMARC)
+  [ok] kein l= (Längenbegrenzung erlaubt Anhängen von Text)
+  [ok] Zeitstempel t= vorhanden
+
+## 3. Neuen Schlüssel veröffentlichen; ab jetzt wird mit sel2026b signiert (Überlappung: beide Schlüssel im DNS)
+alte Nachricht (sel2026a), beide Schlüssel im DNS    pass
+neue Nachricht (sel2026b), beide Schlüssel im DNS    pass
+
+## 4. Alten Schlüssel zu früh aus dem DNS entfernen
+alte Nachricht (sel2026a), alter Schlüssel entfernt  fail
+neue Nachricht (sel2026b), alter Schlüssel entfernt  pass

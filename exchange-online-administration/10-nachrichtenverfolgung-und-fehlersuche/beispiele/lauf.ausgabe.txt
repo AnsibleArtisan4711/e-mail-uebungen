@@ -1,0 +1,18 @@
+Nachrichten: 9
+  Delivered       3
+  Failed          3
+  Pending         1
+  FilteredAsSpam  1
+  Quarantined     1
+
+Nicht zugestellt (Failed/Pending) mit Deutung:
+  2026-11-19 09:12  Failed     unbekannt@example.com              -> Empfänger existiert nicht (Tippfehler oder Konto gelöscht)
+  2026-11-19 09:40  Pending    partner@partner-b.example.net      -> Zielserver nicht erreichbar (zeitweilig; erneuter Versuch)
+  2026-11-19 12:30  Failed     bernd@example.com                  -> Nachricht nicht zugelassen (z. B. Absender nicht berechtigt, Richtlinie)
+  2026-11-19 13:00  Failed     partner@partner-b.example.net      -> Zustellung nach Ablauf der Wiederholungszeit aufgegeben
+
+Verlauf zu partner@partner-b.example.net:
+  2026-11-19 09:40  Pending  451 4.4.0 Primary target IP address responded with: connecti
+  2026-11-19 13:00  Failed   554 4.4.7 Message expired
+
+Schutz (gefiltert oder in Quarantäne): spam@boese.example.net (FilteredAsSpam), mail@dienst.example.net (Quarantined)

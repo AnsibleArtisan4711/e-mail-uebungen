@@ -1,0 +1,30 @@
+
+## 1. Schlüsselpaar erzeugen (opendkim-genkey, 2048 Bit, Selektor sel1)
+Datei: sel1.private
+Datei: sel1.txt
+
+## 2. Öffentlichen Teil als TXT-Eintrag veröffentlichen (sel1._domainkey.example.com)
+Eintragsbeginn: v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkq…  (Länge 420)
+Abschnitte im DNS: 2
+
+## 3. Signieren und prüfen (dkim_signieren.py)
+Signatur-Kopfzeile (b= und bh= gekürzt):
+  v   = 1
+  a   = rsa-sha256
+  c   = relaxed/simple
+  d   = example.com
+  i   = @example.com
+  q   = dns/txt
+  s   = sel1
+  t   = 1795153098
+  h   = from : to : subject : date : message…
+  bh  = G2iQvfNIqCMkrp0D5tZW5eZjXqTEfH3L0Fju…
+  b   = zqZicuZtXz3A0iJGzKH63LVhixQ7VdcBHVuo…
+
+Fall                                       Ergebnis Hinweis aus dkimpy
+unverändert                                pass     
+Text im Body verändert                     fail     body hash mismatch (got b'1gfQTvUpWqTZdyRSliyAD0Ua6jVZ0JAYJj5UTDLA8rw=', expected b'G2iQvf
+Betreff verändert (signierter Header)      fail     Signatur stimmt nicht mit den signierten Kopfzeilen überein
+Zusatzzeile eingefügt (nicht signiert)     pass     
+Fußzeile angehängt (z. B. Mailingliste)    fail     body hash mismatch (got b'Q0rtBaSA6p/vFz9HbgJlHgr31A/zAtFnTRBP97bR3J4=', expected b'G2iQvf
+Selektor ohne Schlüssel im DNS             fail     missing public key: b'nokey._domainkey.example.com.'

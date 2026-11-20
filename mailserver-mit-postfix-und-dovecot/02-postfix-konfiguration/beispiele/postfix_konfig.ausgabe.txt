@@ -1,0 +1,36 @@
+
+## 1. Nur geänderte Parameter (postconf -n) – Auszug
+home_mailbox = Maildir/
+inet_interfaces = 127.0.0.1
+mydestination = $myhostname, example.com
+mydomain = example.com
+myhostname = mail.example.com
+mynetworks = 10.99.99.0/24
+myorigin = $mydomain
+smtpd_tls_security_level = may
+
+## 2. Standardwert und Wirkung eines Parameters
+$ postconf -c /tmp/p39/pf -d smtpd_banner
+smtpd_banner = $myhostname ESMTP $mail_name
+$ postconf -c /tmp/p39/pf smtpd_banner
+smtpd_banner = $myhostname ESMTP
+
+## 3. Parameter ändern (postconf -e), Konfiguration prüfen und neu laden
+$ postconf -c /tmp/p39/pf -e smtpd_banner = Willkommen auf $myhostname
+$ postfix -c /tmp/p39/pf check
+$ postfix -c /tmp/p39/pf reload
+postfix/postlog: refreshing the Postfix mail system
+220 Willkommen auf mail.example.com
+221 2.0.0 Bye
+
+## 4. Ein Tippfehler im Parameternamen
+$ postconf -c /tmp/p39/pf -e smtpd_bannr = x
+$ postfix -c $PF check
+/usr/sbin/postconf: warning: /tmp/p39/pf/main.cf: unused parameter: smtpd_bannr=x
+
+## 5. Dienste aus master.cf (postconf -M, Auszug)
+127.0.0.1:2525 inet n    -       n       -       -       smtpd
+127.0.0.1:5587 inet n    -       n       -       -       smtpd -o smtpd_tls_security_level=encrypt -o smtpd_sasl_auth_enable=yes -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+pickup     unix  n       -       n       60      1       pickup
+qmgr       unix  n       -       n       300     1       qmgr
+local      unix  -       n       n       -       -       local

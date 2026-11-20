@@ -1,0 +1,59 @@
+
+## 1. SMTP-Dialog an Port 2525 (MUA spielt der Client mit nc)
+220 mail.example.com ESMTP
+250-mail.example.com
+250-PIPELINING
+250-SIZE 10240000
+250-VRFY
+250-ETRN
+250-STARTTLS
+250-ENHANCEDSTATUSCODES
+250-8BITMIME
+250-DSN
+250-SMTPUTF8
+250 CHUNKING
+250 2.1.0 Ok
+250 2.1.5 Ok
+354 End data with <CR><LF>.<CR><LF>
+250 2.0.0 Ok: queued as 0F20E1AA6F1
+221 2.0.0 Bye
+
+## 2. Zustellung im Protokoll (MTA -> MDA)
+mail postfix/smtpd[31464]: connect from localhost[127.0.0.1]
+mail postfix/smtpd[31464]: 0F20E1AA6F1: client=localhost[127.0.0.1]
+mail postfix/cleanup[31472]: 0F20E1AA6F1: message-id=<20261120053950.0F20E1AA6F1@mail.example.com>
+mail postfix/qmgr[31447]: 0F20E1AA6F1: from=<anna@example.net>, size=407, nrcpt=1 (queue active)
+mail postfix/local[31475]: 0F20E1AA6F1: to=<t39alice@example.com>, relay=local, delay=0.61, delays=0.6/0/0/0, dsn=2.0.0, status=sent (delivered to maildir)
+mail postfix/qmgr[31447]: 0F20E1AA6F1: removed
+mail postfix/smtpd[31464]: disconnect from localhost[127.0.0.1] ehlo=1 mail=1 rcpt=1 data=1 quit=1 commands=5
+
+## 3. Die Nachricht liegt als Datei im Maildir (new/)
+1795153190.Vfe00If4204M466958.vm
+
+## 4. Kopfzeilen: Received-Zeile zeigt den Weg
+Return-Path: <anna@example.net>
+X-Original-To: t39alice@example.com
+Delivered-To: t39alice@example.com
+Received: from client.example.net (localhost [127.0.0.1])
+	by mail.example.com (Postfix) with ESMTP id <ID>
+	for <t39alice@example.com>; Fri, 20 Nov 2026 06:39:49 +0100 (CET)
+From: anna@example.net
+To: t39alice@example.com
+Subject: Erste Testnachricht
+Message-Id: <20261120053950.0F20E1AA6F1@mail.example.com>
+Date: Fri, 20 Nov 2026 06:39:49 +0100 (CET)
+
+
+## 5. Abruf per IMAP (MUA liest, Dovecot liefert)
+* FLAGS (\Answered \Flagged \Deleted \Seen \Draft)
+* 1 EXISTS
+* 1 RECENT
+* OK [UNSEEN 1] First unseen.
+* 1 FETCH (FLAGS (\Seen \Recent) BODY[HEADER.FIELDS (FROM SUBJECT)] {56}
+From: anna@example.net
+Subject: Erste Testnachricht
+
+)
+a2 OK Fetch completed (0.001 + 0.000 secs).
+* BYE Logging out
+z OK Logout completed (0.001 + 0.000 secs).

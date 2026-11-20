@@ -1,0 +1,26 @@
+
+## 1. MX-Eintrag von example.com (Priorität und Mailserver)
+$ dig +noall +answer +norecurse @127.0.0.1 -p 5353 MX example.com
+example.com.		0	IN	MX	10 mail.example.com.
+
+## 2. A-Eintrag des Mailservers
+$ dig +noall +answer +norecurse @127.0.0.1 -p 5353 A mail.example.com
+mail.example.com.	0	IN	A	127.0.0.1
+
+## 3. TXT-Eintrag (SPF-Beispiel, siehe Kurs „E-Mail-Authentifizierung“)
+$ dig +noall +answer +norecurse @127.0.0.1 -p 5353 TXT example.com
+example.com.		0	IN	TXT	"v=spf1 mx -all"
+
+## 4. Domain ohne MX-Eintrag
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 57790
+
+## 5. MX-Auswahl in Python (mx_auswahl.py)
+Domain: example.com
+  Priorität 10  mail.example.com.      -> 127.0.0.1   [MX]
+Domain: kein-mx.example.com
+  Priorität 0   kein-mx.example.com.   -> 127.0.0.4   [impliziter MX (kein MX-Eintrag, der A-Eintrag wird verwendet)]
+
+## 6. Zweiter MX mit schlechterer Priorität hinzufügen
+Domain: example.com
+  Priorität 10  mail.example.com.      -> 127.0.0.1   [MX]
+  Priorität 20  backup.example.com.    -> 127.0.0.3   [MX]

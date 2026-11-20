@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Erfundener DMARC-Aggregatbericht (nur Testdaten, example.com). Aufbau nach Fachwissen über das Berichtsformat; nicht gegen den RFC geprüft. -->
+<feedback>
+  <report_metadata>
+    <org_name>mailanbieter.example</org_name>
+    <email>berichte@mailanbieter.example</email>
+    <report_id>2026-11-19-0001</report_id>
+    <date_range><begin>1795046400</begin><end>1795132799</end></date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>example.com</domain><adkim>r</adkim><aspf>r</aspf><p>none</p><sp>none</sp><pct>100</pct>
+  </policy_published>
+  <record>
+    <row><source_ip>192.0.2.10</source_ip><count>120</count>
+      <policy_evaluated><disposition>none</disposition><dkim>pass</dkim><spf>pass</spf></policy_evaluated></row>
+    <identifiers><header_from>example.com</header_from></identifiers>
+    <auth_results><dkim><domain>example.com</domain><result>pass</result><selector>sel1</selector></dkim><spf><domain>example.com</domain><result>pass</result></spf></auth_results>
+  </record>
+  <record>
+    <row><source_ip>198.51.100.20</source_ip><count>35</count>
+      <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated></row>
+    <identifiers><header_from>example.com</header_from></identifiers>
+    <auth_results><dkim><domain>newsletter.example.net</domain><result>pass</result><selector>dienst</selector></dkim><spf><domain>versand.example.net</domain><result>pass</result></spf></auth_results>
+  </record>
+  <record>
+    <row><source_ip>203.0.113.77</source_ip><count>12</count>
+      <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated></row>
+    <identifiers><header_from>example.com</header_from></identifiers>
+    <auth_results><spf><domain>zufall.example.org</domain><result>softfail</result></spf></auth_results>
+  </record>
+  <record>
+    <row><source_ip>192.0.2.10</source_ip><count>6</count>
+      <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>pass</spf></policy_evaluated></row>
+    <identifiers><header_from>example.com</header_from></identifiers>
+    <auth_results><dkim><domain>example.com</domain><result>fail</result><selector>sel1</selector></dkim><spf><domain>example.com</domain><result>pass</result></spf></auth_results>
+  </record>
+</feedback>

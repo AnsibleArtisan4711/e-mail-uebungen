@@ -1,0 +1,28 @@
+
+## 1. Betrieb simulieren: zugestellt, nicht erreichbar, abgelehnt
+Zeilen im Protokoll: 38
+
+## 2. Auswertung mit log_auswerten.py
+Zustellstatus:
+  sent      3
+  deferred  1
+Fehlerursachen (nicht sent):
+  1x  connect to 127.0.0.1[IP]:9: Connection refused
+Ablehnungen beim SMTP-Dialog (NOQUEUE):
+  1x  454 4.7.1 Relay access denied
+  1x  550 5.1.1 Recipient address rejected: User unknown in local recipient 
+Empfänger:
+  2x  t39bob@example.com
+  1x  t39alice@example.com
+  1x  extern@example.net
+
+## 3. Sicherung: Postfächer, Postfix-Konfiguration, Dovecot-Konfiguration (ohne Warteschlange)
+Archiv: vorhanden
+Nachrichtendateien im Archiv: 3
+
+## 4. Wiederherstellung in ein anderes Verzeichnis und Vergleich der Prüfsummen
+Prüfsummen der 2 Nachrichten von t39bob stimmen überein
+
+## 5. Einzelne Nachricht zurückholen (Benutzer hat sie gelöscht)
+nach dem Löschen: 1 Nachricht(en)
+* 2 EXISTS

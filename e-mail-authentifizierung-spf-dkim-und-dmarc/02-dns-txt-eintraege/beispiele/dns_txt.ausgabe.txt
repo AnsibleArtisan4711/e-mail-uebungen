@@ -1,0 +1,20 @@
+
+## 1. Kurzer Eintrag (SPF) in einem Abschnitt
+$ dig +noall +answer +norecurse @127.0.0.1 -p 5353 TXT example.com
+example.com.		0	IN	TXT	"v=spf1 mx -all"
+
+## 2. Langer Eintrag: öffentlicher RSA-Schlüssel (2048 Bit) als DKIM-Wert
+Gesamtlänge des Werts: 410 Zeichen
+
+## 3. Teillängen (jeder Abschnitt höchstens 255 Zeichen)
+Teillängen: [255, 155]
+
+## 4. dig zeigt die Abschnitte getrennt, Python setzt sie zusammen
+demo._domainkey.example.com. 0	IN	TXT	"v=DKIM1; k=rsa; p=MI…" "N8Y/pajkNPIUJ6h9zhEs…"
+zusammengesetzt: 410 Zeichen, beginnt mit 'v=DKIM1; k=rsa; p=MIIBIj'
+identisch mit dem Original: True
+
+## 5. Typische Fehler im Wert: fehlendes Semikolon, Leerzeichen im Schlüssel
+richtig                    -> gültig 
+Semikolon fehlt            -> ungültig {'v': 'DKIM1 k=rsa', 'p': 'ABC'}
+Leerzeichen im Schlüssel   -> ungültig {'v': 'DKIM1', 'k': 'rsa', 'p': 'AB C'}

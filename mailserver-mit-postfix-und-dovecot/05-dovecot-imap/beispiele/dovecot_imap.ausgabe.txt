@@ -1,0 +1,40 @@
+
+## 1. Falsche und richtige Anmeldung
+a0 NO [AUTHENTICATIONFAILED] Authentication failed.
+a0 OK [CAPABILITY IMAP4rev1 SA
+
+## 2. Ordner anlegen, Nachrichten auflisten, Flags setzen, suchen
+a1 OK Create completed (0.005 + 0.000 + 0.004 secs).
+* LIST (\HasNoChildren) "." Archiv
+* LIST (\HasNoChildren) "." INBOX
+a2 OK List completed (0.001 + 0.000 secs).
+* 3 EXISTS
+* 3 RECENT
+a3 OK [READ-WRITE] Select completed (0.001 + 0.000 + 0.001 secs).
+* 1 FETCH (FLAGS (\Seen \Recent))
+a4 OK Store completed (0.001 + 0.000 secs).
+* SEARCH 2 3
+a5 OK Search completed (0.001 + 0.000 secs).
+* SEARCH 2
+a6 OK Search completed (0.001 + 0.000 secs).
+* 1 FETCH (UID 1 FLAGS (\Seen \Recent))
+* 2 FETCH (UID 2 FLAGS (\Recent))
+* 3 FETCH (UID 3 FLAGS (\Recent))
+a7 OK Fetch completed (0.001 + 0.000 secs).
+* BYE Logging out
+z OK Logout completed (0.001 + 0.000 secs).
+
+## 3. Im Dateisystem: Flags stecken im Dateinamen (cur/, Suffix :2,S = gesehen)
+<ZEIT.ID>:2,S
+<ZEIT.ID>:2,
+<ZEIT.ID>:2,
+ungelesen in new/: 0
+
+## 4. doveadm: Konten und Postfächer (mit dem privaten Konfigurationsstand)
+$ doveadm -c /tmp/p39/dovecot.conf mailbox list -u t39alice
+Archiv
+INBOX
+$ doveadm -c /tmp/p39/dovecot.conf mailbox status -u t39alice messages unseen INBOX
+INBOX messages=3 unseen=2
+$ doveadm -c /tmp/p39/dovecot.conf search -u t39alice mailbox INBOX subject Mail 3
+5e717d0581ddff6acf03000083ecc375 3

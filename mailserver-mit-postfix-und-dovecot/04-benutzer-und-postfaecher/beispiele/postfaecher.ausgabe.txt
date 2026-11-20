@@ -1,0 +1,29 @@
+
+## 1. Konto und Postfach: Maildir-Struktur (wird beim ersten Zustellen angelegt)
+$ find /home/t39alice/Maildir -maxdepth 1 -mindepth 1 -printf %f\n
+cur
+new
+tmp
+
+## 2. Alias aus /etc/aliases-Datei (hier /tmp/p39/pf/aliases): hilfe -> t39alice und t39bob
+$ cat /tmp/p39/pf/aliases
+postmaster: t39alice
+hilfe: t39alice, t39bob
+$ postmap -q hilfe hash:/tmp/p39/pf/aliases
+t39alice, t39bob
+$ postalias -q hilfe hash:/tmp/p39/pf/aliases
+t39alice, t39bob
+Eingang t39alice: 2 Nachricht(en); Eingang t39bob: 1 Nachricht(en)
+
+## 3. Virtueller Alias (virtual_alias_maps): info@example.com -> t39bob
+$ postmap -q info@example.com hash:/tmp/p39/pf/virtual
+t39bob@example.com
+Eingang t39bob: 2 Nachricht(en)
+
+## 4. Unbekannter Empfänger wird schon beim SMTP-Dialog abgelehnt
+550 5.1.1 <unbekannt@example.com>: Recipient address rejected: User unknown in local recipient table
+554 5.5.1 Error: no valid recipients
+
+## 5. Warum der Empfänger geprüft wird: local_recipient_maps
+$ postconf -c /tmp/p39/pf local_recipient_maps
+local_recipient_maps = proxy:unix:passwd.byname $alias_maps

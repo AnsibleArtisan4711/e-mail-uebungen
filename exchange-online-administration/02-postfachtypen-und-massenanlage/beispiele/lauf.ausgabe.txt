@@ -1,0 +1,12 @@
+Zeile Adresse                    Typ        Ergebnis
+2    anna.beispiel@example.com  user       doppelt
+3    bernd.test@example.com     user       Lizenz fehlt
+4    vertrieb@example.com       shared     ok
+5    raum.blau@example.com      room       ok
+6    anna.beispiel@example.com  user       doppelt
+7    carla@fremd.example.org    user       Domain nicht akzeptiert
+8    geraet-01@example.net      equipment  Lizenz nicht nötig (Shared/Raum/Gerät ohne Lizenz, solange keine Sonderfunktionen; Fachwissen)
+9    dora test@example.com      user       ungültige Adresse
+10   erik@example.com           gruppe     unbekannter Typ; Lizenz nicht nötig (Shared/Raum/Gerät ohne Lizenz, solange keine Sonderfunktionen; Fachwissen)
+
+9 Zeilen, 7 mit Problemen

@@ -1,0 +1,10 @@
+Nutzbare Rate: 22.0 GB/Stunde (100 Mbit/s x 50 %)
+Gruppe             Anzahl   Gesamt GB  Stunden    Nächte (8 h/Nacht)
+Verwaltung         12       96         4.4        0.5
+Vertrieb           25       375        17.1       2.1
+Technik            18       540        24.6       3.1
+Geschäftsführung   4        180        8.2        1.0
+Archiv/Shared      6        360        16.4       2.0
+gesamt             65       1551       70.6       8.8
+
+Bei zwei parallelen Migrationsströmen (Annahme, Bandbreite nicht der Engpass): 35.3 Stunden

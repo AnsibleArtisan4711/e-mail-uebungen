@@ -1,0 +1,21 @@
+
+## 1. Normale Nachricht: Umschlag und From-Zeile stimmen überein
+
+## 2. Gefälschte Nachricht: From-Zeile nennt chef@example.com, Umschlag nennt einen anderen Absender
+<-  250 2.0.0 Ok: queued as 2D2411AA435
+
+## 3. Was das Postfach zeigt (Kopfzeilen, die ein E-Mail-Programm benutzt)
+--- Datei
+Return-Path: <anna@example.net>
+From: Anna <anna@example.net>
+Subject: Normale Nachricht
+--- Datei
+Return-Path: <zufall@example.org>
+From: Chef <chef@example.com>
+Subject: Bitte dringend überweisen
+
+## 4. Der Server hat die Herkunft nicht geprüft: im Protokoll steht nur die Zustellung
+mail postfix/qmgr[27941]: <ID>: from=<anna@example.net>
+mail postfix/local[27962]: <ID>: to=<t38alice@example.com>
+mail postfix/qmgr[27941]: <ID>: from=<zufall@example.org>
+mail postfix/local[27962]: <ID>: to=<t38alice@example.com>

@@ -1,0 +1,32 @@
+
+## 1. STARTTLS bei SMTP: Zertifikat und Protokoll (openssl s_client)
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN = mail.example.com
+Verification error: self-signed certificate
+
+## 2. STARTTLS bei IMAP
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN = mail.example.com
+Verification error: self-signed certificate
+
+## 3. Das selbst signierte Zertifikat: Aussteller, Gültigkeit
+subject=CN = mail.example.com
+issuer=CN = mail.example.com
+notBefore=<Datum>
+notAfter=<Datum>
+
+## 4. Verschlüsselung auf dem Mailserver erzwingen (smtpd_tls_security_level=encrypt)
+220 mail.example.com ESMTP
+530 5.7.0 Must issue a STARTTLS command first
+530 5.7.0 Must issue a STARTTLS command first
+530 5.7.0 Must issue a STARTTLS command first
+
+## 5. Mit swaks und STARTTLS wird die Nachricht angenommen
+=== TLS started with cipher TLSv1.3:TLS_AES_256_GCM_SHA384:256
+<~  250 2.0.0 Ok: queued as 75B151AA871
+=== Connection closed with remote host.
+
+## 6. Log: TLS-Verbindung (smtpd_tls_loglevel = 1)
+mail postfix/smtpd[1437]: Anonymous TLS connection established from localhost[127.0.0.1]: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256

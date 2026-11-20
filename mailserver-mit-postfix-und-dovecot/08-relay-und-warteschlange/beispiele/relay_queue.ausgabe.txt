@@ -1,0 +1,39 @@
+
+## 1. Relay-Test mit den Einstellungen des Kurses (mynetworks ohne 127.0.0.0/8)
+<** 454 4.7.1 <fremd@example.org>: Relay access denied
+
+## 2. Fehler im Lab: mynetworks = 0.0.0.0/0 (jeder darf weiterleiten = offenes Relay!)
+<-  250 2.1.5 Ok
+<-  250 2.0.0 Ok: queued as 89C151AA8F9
+
+## 3. Korrektur: mynetworks wieder eng fassen
+<** 454 4.7.1 <fremd@example.org>: Relay access denied
+
+## 4. Zustellung an ein nicht erreichbares Ziel (example.net) bleibt in der Warteschlange
+-Queue ID-  --Size-- ----Arrival Time---- -Sender/Recipient-------
+<ID>     416 <Zeit>  t39alice@example.com
+                       (connect to 127.0.0.1[127.0.0.1]:9: Connection refused)
+                                         bernd@example.net
+
+<ID>     416 <Zeit>  t39alice@example.com
+                       (connect to 127.0.0.1[127.0.0.1]:9: Connection refused)
+                                         carla@example.net
+
+-- 0 Kbytes in 2 Requests.
+
+## 5. Eintrag in der Warteschlange als JSON (postqueue -j, gekürzt)
+{'queue_name': 'deferred', 'message_size': 416, 'sender': 't39alice@example.com'} [('bernd@example.net', 'connect to 127.0.0.1[127.0.0.1]:9: Connection refused')]
+{'queue_name': 'deferred', 'message_size': 416, 'sender': 't39alice@example.com'} [('carla@example.net', 'connect to 127.0.0.1[127.0.0.1]:9: Connection refused')]
+
+## 6. Nachricht ansehen, eine löschen, Rest neu versuchen
+sender: t39alice@example.com
+recipient: bernd@example.net
+Subject: Warteschlange bernd
+postsuper: <ID>: removed
+postsuper: Deleted: 1 message
+-- 0 Kbytes in 1 Request.
+
+## 7. Protokoll: Zustellversuche
+mail postfix/smtp[2254]: <ID>: to=<fremd@example.org>, relay=none, dsn=5.4.4, status=bounced (Host or domain name not found. Name service error for name=example.org type=A: Host not found)
+mail postfix/smtp[2254]: <ID>: to=<anna@example.net>, relay=none, dsn=4.4.1, status=deferred (connect to 127.0.0.1[127.0.0.1]:9: Connection refused)
+mail postfix/smtp[2289]: <ID>: to=<bernd@example.net>, relay=none, dsn=4.4.1, status=deferred (connect to 127.0.0.1[127.0.0.1]:9: Connection refused)

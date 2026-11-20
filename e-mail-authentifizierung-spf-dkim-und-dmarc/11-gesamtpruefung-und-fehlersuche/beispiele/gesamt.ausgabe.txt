@@ -1,0 +1,16 @@
+
+## 1. DNS: SPF für example.com und example.org, DKIM-Schlüssel sel1, DMARC mit p=reject
+
+## 2. Drei Nachrichten senden (echt, gefälscht, über Mailingliste verändert)
+3 Nachrichten zugestellt
+
+## 3. Prüfung der zugestellten Nachrichten (gesamtpruefung.py)
+Betreff: A echte Nachricht
+  Verbindung von 127.0.0.1, MAIL FROM anna@example.com, Header-From example.com
+  spf=pass (example.com)  dkim=pass (d=example.com)  dmarc=pass (p=reject)  -> zustellen
+Betreff: B gefaelschte Nachricht
+  Verbindung von 127.0.0.1, MAIL FROM zufall@example.org, Header-From example.com
+  spf=pass (example.org)  dkim=none  dmarc=fail (p=reject)  -> abweisen
+Betreff: C ueber Mailingliste
+  Verbindung von 127.0.0.1, MAIL FROM anna@example.com, Header-From example.com
+  spf=pass (example.com)  dkim=fail (d=example.com)  dmarc=pass (p=reject)  -> zustellen

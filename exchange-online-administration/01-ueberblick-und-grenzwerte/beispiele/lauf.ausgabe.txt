@@ -1,0 +1,20 @@
+Postfachgrößen (Stand 20.11.2026):
+  Exchange Online Plan 1 / Microsoft 365 E1          50 GB
+  Exchange Online Plan 2 / E3 / E5 / Business       100 GB
+  F3 / Kiosk                                          2 GB
+
+Nachrichtengröße (Standard 35 MB, einstellbar bis 150 MB):
+  Anhang (Datei)           nach Base64    passt in 35 MB?
+  10 MB                    13.3 MB        ja
+  20 MB                    26.7 MB        ja
+  25 MB                    33.3 MB        ja
+  26 MB                    34.7 MB        ja
+  30 MB                    40.0 MB        nein
+  100 MB                   133.3 MB       nein
+
+Größte Datei, die bei Standardgrenze noch passt (ohne Text und Kopfzeilen): 26.2 MB
+Empfängerlimit je Nachricht: einstellbar bis 1000
+
+## Gegenprobe: Base64-Zuschlag mit echter Datei (10 MB Zufallsdaten)
+Original:   10485760 Bytes
+Base64 (76 Zeichen je Zeile): 14164977 Bytes
