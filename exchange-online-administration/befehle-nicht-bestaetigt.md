@@ -15,3 +15,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 08 | `migration_planer.py` | L (Modell, Annahmen) | Migrationsarten in der Dokumentation prüfen |
 | 09 | `cmdlet_check.py`, `.ps1`-Beispiele; `Connect-ExchangeOnline`, `Get-Mailbox`, `-WhatIf` | L (Textprüfung); PowerShell – | Befehle in PowerShell mit Test-Tenant ausführen |
 | 10 | `nachrichtenverfolgung.py` (erfundene CSV); `Get-MessageTrace` | L (Modell); PowerShell – | Verfolgung im Tenant mit echtem Export prüfen |
+
+**Nachtrag 14.12.2026:** Alle zehn Skripte wurden im Cloud-Container erneut ausgeführt; die Ausgaben sind mit `beispiele/` identisch. Die Selbstversuche der Module 02, 05, 08 und 09 wurden mit Kopien im Container einzeln ausgeführt; die übrigen Selbstaufgaben sind Schreib- und Planungsaufgaben. Menüwege und Cmdlets stammen aus Microsoft Learn (Stand 14.12.2026) für freigegebene Postfächer, Transportregeln, Nachrichtenverfolgung und das PowerShell-Modul; nicht gelesen wurden die Menüwege für akzeptierte Domains, Connectoren, Schutzrichtlinien, Aufbewahrung, Migration und Verteilerlisten. Nichts davon lief in einem Tenant.
