@@ -16,3 +16,7 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 09 | `einfuehrung.py` (erfundene Mengen und Quellen) | L; Daten erfunden | mit eigenen Berichtsdaten rechnen |
 | 10 | `arc_header.py` (nur Aufbau, erfundene Signaturen); BIMI-Eintragsprüfung | L; Aussagen zu ARC/BIMI nicht bestätigt | Standards lesen; Signaturen mit echten Werkzeugen prüfen |
 | 11 | `gesamt.sh` mit `senden.py` und `gesamtpruefung.py` | L | in Hyper-V mit zwei Servern (Absender/Empfänger) wiederholen |
+
+**Nachtrag 18.12.2026:** Alle elf Skripte der Reihe (`run_all.sh`) wurden im Cloud-Container (Ubuntu 24.04, Postfix 3.8.6, dnsmasq, pyspf 2.0.14, dkimpy, `opendkim-genkey`, swaks, Python 3.13) erneut ausgeführt. Die Ausgaben stimmten mit `beispiele/` überein; abweichend waren nur zufällige Werte (Queue-IDs, Schlüsselteile, Signaturen).
+
+Nicht ausgeführt: Hyper-V-VMs, BIND, Exchange Online (DKIM-Einrichtung über Portal und PowerShell), echte DMARC-Berichte, Kryptografie der ARC-Kette, `p=quarantine`/`reject` bei einem echten Empfänger, der Wert `temperror`, eigene SPF- und DMARC-Einträge der Schreibaufgaben (Modul 3 Aufgabe 2, Modul 7 Aufgabe 2).
