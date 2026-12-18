@@ -15,3 +15,7 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 08 | `mynetworks`, Relay-Test, `postqueue -p/-j/-f`, `postcat -q`, `postsuper -d` | L | Ablaufzeit (`maximal_queue_lifetime`) prüfen |
 | 09 | `header_checks`, `smtpd_helo_restrictions`, `smtpd_sender_restrictions`, Rate-Limit; SpamAssassin/Rspamd/ClamAV/`postscreen` | L (Postfix-Regeln); Filter – (nicht ausgeführt) | Filter optional einrichten und testen |
 | 10 | `log_auswerten.py`, `tar`-Sicherung, Wiederherstellung mit Prüfsummen | L | mit echtem `/var/log/mail.log` testen |
+
+**Nachtrag 18.12.2026:** Alle zehn Skripte der Reihe (`run_all.sh`) wurden im Cloud-Container (Ubuntu 24.04, Postfix 3.8.6, Dovecot 2.3.21, dnsmasq, swaks, Python 3.13) erneut ausgeführt. Die Ausgaben stimmten mit `beispiele/` überein; abweichend waren nur zufällige Werte (Queue-IDs, Zeiten, Reihenfolge zweier Warteschlangeneinträge).
+
+Nicht ausgeführt: Hyper-V-VMs, Thunderbird auf `win11`, BIND, SpamAssassin/Rspamd/ClamAV, Zertifikate einer Zertifizierungsstelle, `doveconf -n`, `postscreen`, Menünamen der GUI-Schritte.
